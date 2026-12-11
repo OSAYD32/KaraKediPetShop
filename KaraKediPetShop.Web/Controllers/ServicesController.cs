@@ -18,11 +18,8 @@ namespace KaraKediPetShop.Web.Controllers
             _context = context;
         }
 
-        public async Task<IActionResult> Index()
-        {
-            var services = await _context.Services.Include(s => s.Clinic).ToListAsync();
-            return View(services);
-        }
+        public async Task<IActionResult> Index() =>
+            View(await _context.Services.Include(s => s.Clinic).ToListAsync());
 
         public async Task<IActionResult> Create()
         {
@@ -36,21 +33,18 @@ namespace KaraKediPetShop.Web.Controllers
         {
             if (ModelState.IsValid)
             {
-                var service = new Service
+                _context.Services.Add(new Service
                 {
                     Name = model.Name,
                     Description = model.Description,
                     DurationMinutes = model.DurationMinutes,
                     Price = model.Price,
                     ClinicId = model.ClinicId
-                };
-
-                _context.Services.Add(service);
+                });
                 await _context.SaveChangesAsync();
                 TempData["Success"] = "Hizmet başarıyla eklendi.";
                 return RedirectToAction(nameof(Index));
             }
-
             ViewBag.Clinics = new SelectList(await _context.Clinics.ToListAsync(), "Id", "Name", model.ClinicId);
             return View(model);
         }
@@ -61,7 +55,8 @@ namespace KaraKediPetShop.Web.Controllers
             var service = await _context.Services.FindAsync(id);
             if (service == null) return NotFound();
 
-            var model = new ServiceViewModel
+            ViewBag.Clinics = new SelectList(await _context.Clinics.ToListAsync(), "Id", "Name", service.ClinicId);
+            return View(new ServiceViewModel
             {
                 Id = service.Id,
                 Name = service.Name,
@@ -69,10 +64,7 @@ namespace KaraKediPetShop.Web.Controllers
                 DurationMinutes = service.DurationMinutes,
                 Price = service.Price,
                 ClinicId = service.ClinicId
-            };
-
-            ViewBag.Clinics = new SelectList(await _context.Clinics.ToListAsync(), "Id", "Name", model.ClinicId);
-            return View(model);
+            });
         }
 
         [HttpPost]
@@ -80,7 +72,6 @@ namespace KaraKediPetShop.Web.Controllers
         public async Task<IActionResult> Edit(int id, ServiceViewModel model)
         {
             if (id != model.Id) return NotFound();
-
             if (ModelState.IsValid)
             {
                 var service = await _context.Services.FindAsync(id);
@@ -97,7 +88,6 @@ namespace KaraKediPetShop.Web.Controllers
                 TempData["Success"] = "Hizmet güncellendi.";
                 return RedirectToAction(nameof(Index));
             }
-
             ViewBag.Clinics = new SelectList(await _context.Clinics.ToListAsync(), "Id", "Name", model.ClinicId);
             return View(model);
         }
@@ -105,11 +95,8 @@ namespace KaraKediPetShop.Web.Controllers
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null) return NotFound();
-            var service = await _context.Services
-                .Include(s => s.Clinic)
-                .FirstOrDefaultAsync(m => m.Id == id);
+            var service = await _context.Services.Include(s => s.Clinic).FirstOrDefaultAsync(m => m.Id == id);
             if (service == null) return NotFound();
-
             return View(service);
         }
 

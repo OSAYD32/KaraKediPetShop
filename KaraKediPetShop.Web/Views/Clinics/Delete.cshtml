@@ -1,0 +1,11 @@
+@model KaraKediPetShop.Web.Models.Entities.Clinic
+@{ ViewData["Title"] = "Klinik Sil"; }
+<div class="alert alert-danger shadow-sm">
+    <h4>Bu kliniği silmek istediğinize emin misiniz?</h4>
+    <p><strong>@Model.Name</strong> - @Model.Address</p>
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">Evet, Sil</button>
+        <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+    </form>
+</div>

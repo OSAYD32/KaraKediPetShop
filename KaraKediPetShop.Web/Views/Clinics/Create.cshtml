@@ -1,0 +1,20 @@
+@model KaraKediPetShop.Web.Models.Entities.Clinic
+@{ ViewData["Title"] = "Yeni Klinik Ekle"; }
+<div class="row justify-content-center"><div class="col-md-6"><div class="card shadow-sm">
+    <div class="card-header bg-dark text-white"><h5 class="mb-0">Yeni Klinik Ekle</h5></div>
+    <div class="card-body">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="mb-3"><label asp-for="Name" class="form-label">Klinik Adı</label><input asp-for="Name" class="form-control" /><span asp-validation-for="Name" class="text-danger"></span></div>
+            <div class="mb-3"><label asp-for="Address" class="form-label">Adres</label><input asp-for="Address" class="form-control" /><span asp-validation-for="Address" class="text-danger"></span></div>
+            <div class="mb-3"><label asp-for="Phone" class="form-label">Telefon</label><input asp-for="Phone" class="form-control" /><span asp-validation-for="Phone" class="text-danger"></span></div>
+            <div class="row mb-3">
+                <div class="col"><label asp-for="OpeningTime" class="form-label">Açılış Saati</label><input asp-for="OpeningTime" type="time" class="form-control" /><span asp-validation-for="OpeningTime" class="text-danger"></span></div>
+                <div class="col"><label asp-for="ClosingTime" class="form-label">Kapanış Saati</label><input asp-for="ClosingTime" type="time" class="form-control" /><span asp-validation-for="ClosingTime" class="text-danger"></span></div>
+            </div>
+            <button type="submit" class="btn btn-success">Kaydet</button>
+            <a asp-action="Index" class="btn btn-secondary">İptal</a>
+        </form>
+    </div>
+</div></div></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

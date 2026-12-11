@@ -1,0 +1,20 @@
+@model KaraKediPetShop.Web.Models.ViewModels.ServiceViewModel
+@{ ViewData["Title"] = "Yeni Hizmet Ekle"; }
+<div class="row justify-content-center"><div class="col-md-6"><div class="card shadow-sm">
+    <div class="card-header bg-dark text-white"><h5 class="mb-0">Yeni Hizmet Ekle</h5></div>
+    <div class="card-body">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="mb-3"><label asp-for="ClinicId" class="form-label"></label><select asp-for="ClinicId" asp-items="ViewBag.Clinics" class="form-select"></select><span asp-validation-for="ClinicId" class="text-danger"></span></div>
+            <div class="mb-3"><label asp-for="Name" class="form-label"></label><input asp-for="Name" class="form-control" /><span asp-validation-for="Name" class="text-danger"></span></div>
+            <div class="mb-3"><label asp-for="Description" class="form-label"></label><textarea asp-for="Description" class="form-control" rows="2"></textarea><span asp-validation-for="Description" class="text-danger"></span></div>
+            <div class="row mb-3">
+                <div class="col"><label asp-for="DurationMinutes" class="form-label"></label><input asp-for="DurationMinutes" type="number" class="form-control" /><span asp-validation-for="DurationMinutes" class="text-danger"></span></div>
+                <div class="col"><label asp-for="Price" class="form-label"></label><input asp-for="Price" type="number" step="0.01" class="form-control" /><span asp-validation-for="Price" class="text-danger"></span></div>
+            </div>
+            <button type="submit" class="btn btn-success">Kaydet</button>
+            <a asp-action="Index" class="btn btn-secondary">İptal</a>
+        </form>
+    </div>
+</div></div></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

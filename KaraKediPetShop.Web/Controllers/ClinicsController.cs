@@ -16,24 +16,16 @@ namespace KaraKediPetShop.Web.Controllers
             _context = context;
         }
 
-        public async Task<IActionResult> Index()
-        {
-            return View(await _context.Clinics.ToListAsync());
-        }
+        public async Task<IActionResult> Index() => View(await _context.Clinics.ToListAsync());
 
-        public IActionResult Create()
-        {
-            return View(new Clinic());
-        }
+        public IActionResult Create() => View(new Clinic());
 
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(Clinic clinic)
         {
             if (clinic.ClosingTime <= clinic.OpeningTime)
-            {
                 ModelState.AddModelError("ClosingTime", "Kapanış saati açılış saatinden sonra olmalıdır.");
-            }
 
             if (ModelState.IsValid)
             {
@@ -58,11 +50,8 @@ namespace KaraKediPetShop.Web.Controllers
         public async Task<IActionResult> Edit(int id, Clinic clinic)
         {
             if (id != clinic.Id) return NotFound();
-
             if (clinic.ClosingTime <= clinic.OpeningTime)
-            {
                 ModelState.AddModelError("ClosingTime", "Kapanış saati açılış saatinden sonra olmalıdır.");
-            }
 
             if (ModelState.IsValid)
             {

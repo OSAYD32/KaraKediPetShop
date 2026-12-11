@@ -1,0 +1,26 @@
+@model IEnumerable<KaraKediPetShop.Web.Models.Entities.Service>
+@{ ViewData["Title"] = "Hizmet Yönetimi"; }
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Klinik Hizmetleri</h2>
+    <a asp-action="Create" class="btn btn-primary">+ Yeni Hizmet Ekle</a>
+</div>
+<table class="table table-hover table-bordered align-middle shadow-sm bg-white">
+    <thead class="table-dark">
+        <tr><th>Hizmet Adı</th><th>Klinik</th><th>Süre</th><th>Ücret</th><th>Açıklama</th><th style="width:180px;">İşlemler</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model) {
+            <tr>
+                <td class="fw-bold">@item.Name</td>
+                <td>@item.Clinic?.Name</td>
+                <td><span class="badge bg-info text-dark">@item.DurationMinutes dk</span></td>
+                <td class="fw-semibold text-success">@item.Price.ToString("N2") ₺</td>
+                <td>@item.Description</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Düzenle</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Sil</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
