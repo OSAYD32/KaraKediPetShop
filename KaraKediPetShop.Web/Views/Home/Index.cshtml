@@ -1,8 +1,102 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@using KaraKediPetShop.Web.Models.Entities
+@{
+    ViewData["Title"] = "Ana Sayfa";
+    var services = ViewBag.FeaturedServices as List<Service> ?? new List<Service>();
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="hero-banner mb-5">
+    <div class="row align-items-center">
+        <div class="col-lg-8">
+            <span class="badge bg-white text-dark px-3 py-2 rounded-pill fw-semibold mb-3">
+                <i class="bi bi-stars text-warning me-1"></i> Modern Veteriner Sağlık Platformu
+            </span>
+            <h1 class="display-5 fw-bold mb-3">Minik Dostlarınız İçin Güvenilir ve Akıllı Sağlık Takibi</h1>
+            <p class="lead opacity-75 mb-4">
+                Uzman veteriner hekimlerimizden saniyeler içinde randevu alın, aşı takvimini takip edin ve tüm muayene geçmişine tek yerden ulaşın.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+                @if (!User.Identity!.IsAuthenticated)
+                {
+                    <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-light btn-lg fw-bold text-dark rounded-3 px-4">
+                        <i class="bi bi-person-plus me-2"></i>Hemen Kayıt Ol
+                    </a>
+                    <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-outline-light btn-lg rounded-3 px-4">
+                        Giriş Yap
+                    </a>
+                }
+                else if (User.IsInRole("Admin"))
+                {
+                    <a asp-controller="Veterinarians" asp-action="Index" class="btn btn-warning btn-lg fw-bold text-dark rounded-3 px-4">
+                        <i class="bi bi-speedometer2 me-2"></i>Yönetim Paneline Git
+                    </a>
+                }
+            </div>
+        </div>
+        <div class="col-lg-4 text-center d-none d-lg-block">
+            <i class="bi bi-heart-pulse" style="font-size: 8.5rem; opacity: 0.25;"></i>
+        </div>
+    </div>
 </div>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="text-muted small fw-semibold text-uppercase">Aktif Klinikler</div>
+                    <div class="fs-2 fw-bold text-dark mt-1">@ViewBag.ClinicCount</div>
+                </div>
+                <div class="avatar-circle"><i class="bi bi-hospital"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card" style="border-left-color: #0284c7;">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="text-muted small fw-semibold text-uppercase">Uzman Veterinerler</div>
+                    <div class="fs-2 fw-bold text-dark mt-1">@ViewBag.VetCount</div>
+                </div>
+                <div class="avatar-circle" style="background:#e0f2fe; color:#0369a1;"><i class="bi bi-person-badge"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card" style="border-left-color: #f59e0b;">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="text-muted small fw-semibold text-uppercase">Klinik Hizmetleri</div>
+                    <div class="fs-2 fw-bold text-dark mt-1">@ViewBag.ServiceCount</div>
+                </div>
+                <div class="avatar-circle" style="background:#fef3c7; color:#b45309;"><i class="bi bi-clipboard2-pulse"></i></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (services.Any())
+{
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="fw-bold mb-0"><i class="bi bi-grid-fill text-teal me-2"></i>Sunulan Veteriner Hizmetleri</h4>
+    </div>
+    <div class="row g-4">
+        @foreach (var srv in services)
+        {
+            <div class="col-md-4">
+                <div class="card card-modern h-100 p-3">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <span class="badge-soft-teal"><i class="bi bi-clock me-1"></i>@srv.DurationMinutes dk</span>
+                            <span class="fw-bold fs-5 text-success">@srv.Price.ToString("N2") ₺</span>
+                        </div>
+                        <h5 class="fw-bold mt-2">@srv.Name</h5>
+                        <p class="text-muted small mb-3">@(string.IsNullOrEmpty(srv.Description) ? "Profesyonel veteriner hekim kontrolü ve bakımı." : srv.Description)</p>
+                        <div class="text-muted small border-top pt-2">
+                            <i class="bi bi-building me-1"></i> @srv.Clinic?.Name
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

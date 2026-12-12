@@ -6,32 +6,39 @@
     <title>@ViewData["Title"] - KaraKedi Veteriner Kliniği</title>
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/KaraKediPetShop.Web.styles.css" asp-append-version="true" />
 </head>
-<body class="bg-light">
+<body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-dark bg-dark border-bottom box-shadow mb-3">
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-custom mb-4">
             <div class="container">
-                <a class="navbar-brand fw-bold" asp-area="" asp-controller="Home" asp-action="Index">🐾 KaraKedi Vet</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
+                <a class="navbar-brand d-flex align-items-center" asp-area="" asp-controller="Home" asp-action="Index">
+                    <span class="brand-badge"><i class="bi bi-heart-pulse-fill text-white"></i></span>
+                    <span>KaraKedi<span class="text-info">Vet</span></span>
+                </a>
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
                         aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
+                <div class="navbar-collapse collapse d-lg-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1 ms-lg-3 gap-1">
                         <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Ana Sayfa</a>
+                            <a class="nav-link px-3 rounded-3" asp-area="" asp-controller="Home" asp-action="Index">
+                                <i class="bi bi-house-door me-1"></i> Ana Sayfa
+                            </a>
                         </li>
                         @if (User.IsInRole("Admin"))
                         {
                             <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle text-warning fw-semibold" href="#" role="button" data-bs-toggle="dropdown">
-                                    Yönetim Paneli
+                                <a class="nav-link dropdown-toggle px-3 rounded-3 text-warning fw-semibold" href="#" role="button" data-bs-toggle="dropdown">
+                                    <i class="bi bi-shield-lock me-1"></i> Yönetim Paneli
                                 </a>
-                                <ul class="dropdown-menu">
-                                    <li><a class="dropdown-item" asp-controller="Clinics" asp-action="Index">Klinikler</a></li>
-                                    <li><a class="dropdown-item" asp-controller="Services" asp-action="Index">Hizmetler</a></li>
+                                <ul class="dropdown-menu shadow border-0 rounded-3 mt-2">
+                                    <li><a class="dropdown-item py-2" asp-controller="Clinics" asp-action="Index"><i class="bi bi-hospital me-2 text-primary"></i>Klinikler</a></li>
+                                    <li><a class="dropdown-item py-2" asp-controller="Services" asp-action="Index"><i class="bi bi-clipboard2-pulse me-2 text-success"></i>Hizmetler</a></li>
+                                    <li><a class="dropdown-item py-2" asp-controller="Veterinarians" asp-action="Index"><i class="bi bi-person-badge me-2 text-info"></i>Veteriner Hekimler</a></li>
                                 </ul>
                             </li>
                         }
@@ -41,23 +48,36 @@
             </div>
         </nav>
     </header>
+
     <div class="container">
         @if (TempData["Success"] != null)
         {
-            <div class="alert alert-success alert-dismissible fade show" role="alert">
-                @TempData["Success"]
+            <div class="alert alert-success border-0 shadow-sm rounded-3 alert-dismissible fade show d-flex align-items-center" role="alert">
+                <i class="bi bi-check-circle-fill fs-5 me-2"></i>
+                <div>@TempData["Success"]</div>
                 <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
         }
-        <main role="main" class="pb-3">
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger border-0 shadow-sm rounded-3 alert-dismissible fade show d-flex align-items-center" role="alert">
+                <i class="bi bi-exclamation-triangle-fill fs-5 me-2"></i>
+                <div>@TempData["Error"]</div>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+        <main role="main" class="pb-4">
             @RenderBody()
         </main>
     </div>
-    <footer class="border-top footer text-muted bg-white mt-5 py-3">
-        <div class="container text-center">
-            © 2026 - KaraKedi Veteriner Kliniği Randevu ve Hasta Takip Sistemi
+
+    <footer class="border-top bg-white mt-auto py-4">
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center text-muted small">
+            <div>© 2026 <strong>KaraKedi Veteriner Kliniği</strong> — Randevu ve Hasta Takip Sistemi</div>
+            <div class="mt-2 mt-md-0"><i class="bi bi-geo-alt-fill text-danger me-1"></i> Serdivan, Sakarya</div>
         </div>
     </footer>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

@@ -1,0 +1,74 @@
+@model IEnumerable<KaraKediPetShop.Web.Models.Entities.ApplicationUser>
+@{ ViewData["Title"] = "Veteriner Hekimler"; }
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-1"><i class="bi bi-person-badge-fill text-primary me-2"></i>Veteriner Hekim Kadrosu</h2>
+        <p class="text-muted mb-0">Klinik bünyesindeki uzman hekimleri, verdikleri hizmetleri ve çalışma saatlerini yönetin.</p>
+    </div>
+    <a asp-action="Create" class="btn btn-teal shadow-sm">
+        <i class="bi bi-plus-lg me-1"></i> Yeni Veteriner Ekle
+    </a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="card card-modern p-5 text-center">
+        <i class="bi bi-person-plus display-4 text-muted mb-3"></i>
+        <h5>Henüz kayıtlı veteriner hekim bulunmuyor</h5>
+        <p class="text-muted">İlk veteriner hekimi ekleyerek randevu sistemini aktif hale getirin.</p>
+        <div><a asp-action="Create" class="btn btn-teal">Hekim Ekle</a></div>
+    </div>
+}
+else
+{
+    <div class="row g-4">
+        @foreach (var vet in Model)
+        {
+            var initials = string.Join("", vet.FullName.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(s => s[0])).ToUpper();
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-modern h-100 p-3">
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="avatar-circle me-3">@initials</div>
+                            <div>
+                                <h5 class="fw-bold mb-0">@vet.FullName</h5>
+                                <span class="badge-soft-amber small mt-1 d-inline-block">@vet.Specialization</span>
+                            </div>
+                        </div>
+
+                        <div class="small text-muted mb-2"><i class="bi bi-envelope me-2"></i>@vet.Email</div>
+                        <div class="small text-muted mb-3"><i class="bi bi-building me-2"></i>@vet.Clinic?.Name</div>
+
+                        <div class="mb-3">
+                            <div class="small fw-semibold text-dark mb-1">Verdiği Hizmetler:</div>
+                            @if (vet.VeterinarianServices.Any())
+                            {
+                                foreach (var vs in vet.VeterinarianServices)
+                                {
+                                    <span class="badge-soft-teal small me-1 mb-1 d-inline-block">@vs.Service?.Name</span>
+                                }
+                            }
+                            else
+                            {
+                                <span class="text-muted small">Hizmet atanmamış</span>
+                            }
+                        </div>
+
+                        <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
+                            <span class="small text-muted"><i class="bi bi-calendar-check me-1"></i>@vet.Availabilities.Count gün aktif</span>
+                            <div class="d-flex gap-1">
+                                <a asp-action="ManageAvailability" asp-route-id="@vet.Id" class="btn btn-sm btn-outline-primary rounded-3">
+                                    <i class="bi bi-clock"></i> Saatler
+                                </a>
+                                <form asp-action="Delete" asp-route-id="@vet.Id" method="post" class="d-inline" onsubmit="return confirm('Bu veterineri silmek istediğinize emin misiniz?');">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger rounded-3"><i class="bi bi-trash"></i></button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
