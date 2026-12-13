@@ -1,0 +1,88 @@
+@model KaraKediPetShop.Web.Models.Entities.Pet
+@{ ViewData["Title"] = $"{Model.Name} - Sağlık Karnesi"; }
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-0"><i class="bi bi-file-medical-fill text-success me-2"></i>@Model.Name — Dijital Sağlık Karnesi</h2>
+        <span class="text-muted small">@Model.Species (@Model.Breed) • Doğum: @Model.BirthDate.ToString("dd.MM.yyyy") • @Model.Weight kg</span>
+    </div>
+    <a asp-action="Index" class="btn btn-outline-secondary rounded-3"><i class="bi bi-arrow-left me-1"></i>Evcil Hayvanlarım</a>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card card-modern border-0">
+            <div class="card-header bg-dark text-white rounded-top-4 py-3">
+                <h6 class="mb-0"><i class="bi bi-eyedropper me-2 text-info"></i>Yeni Aşı Kaydı Ekle</h6>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="AddVaccination" method="post">
+                    <input type="hidden" name="petId" value="@Model.Id" />
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Aşı Adı</label>
+                        <input type="text" name="vaccineName" class="form-control rounded-3" placeholder="Örn: Kuduz Aşısı, Karma Aşı" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Uygulama Tarihi</label>
+                        <input type="date" name="administeredDate" value="@DateTime.Today.ToString("yyyy-MM-dd")" class="form-control rounded-3" required />
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Sonraki Doz Tarihi (Opsiyonel)</label>
+                        <input type="date" name="nextDueDate" class="form-control rounded-3" />
+                    </div>
+                    <button type="submit" class="btn btn-teal w-100"><i class="bi bi-plus-circle me-1"></i>Aşıyı Kaydet</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <h5 class="fw-bold mb-3"><i class="bi bi-shield-check text-primary me-2"></i>Aşı Geçmişi (@Model.Vaccinations.Count)</h5>
+        <div class="table-modern bg-white mb-4">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>Aşı Adı</th>
+                        <th>Uygulama Tarihi</th>
+                        <th>Sonraki Doz</th>
+                        <th>Durum</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Vaccinations.Any())
+                    {
+                        <tr><td colspan="4" class="text-center text-muted py-4">Henüz kayıtlı bir aşı bulunmuyor.</td></tr>
+                    }
+                    @foreach (var vac in Model.Vaccinations.OrderByDescending(v => v.AdministeredDate))
+                    {
+                        var isUpcoming = vac.NextDueDate.HasValue && vac.NextDueDate.Value >= DateTime.Today;
+                        <tr>
+                            <td class="fw-bold text-dark">@vac.VaccineName</td>
+                            <td>@vac.AdministeredDate.ToString("dd.MM.yyyy")</td>
+                            <td>
+                                @if (vac.NextDueDate.HasValue)
+                                {
+                                    <span class="badge-soft-amber">@vac.NextDueDate.Value.ToString("dd.MM.yyyy")</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted small">Tek Doz</span>
+                                }
+                            </td>
+                            <td>
+                                @if (!vac.NextDueDate.HasValue || isUpcoming)
+                                {
+                                    <span class="badge-soft-teal"><i class="bi bi-check-circle me-1"></i>Güncel</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">Gecikmiş</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
