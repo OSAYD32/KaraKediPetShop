@@ -36,6 +36,19 @@
                                     <i class="bi bi-heart-fill me-1"></i> Evcil Hayvanlarım
                                 </a>
                             </li>
+                            <li class="nav-item">
+                                <a class="nav-link px-3 rounded-3 text-light fw-semibold" asp-controller="Appointments" asp-action="Index">
+                                    <i class="bi bi-calendar2-check me-1 text-warning"></i> Randevularım
+                                </a>
+                            </li>
+                        }
+                        @if (User.IsInRole("Veteriner") || User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link px-3 rounded-3 text-success fw-semibold" asp-controller="Appointments" asp-action="VetDashboard">
+                                    <i class="bi bi-stethoscope me-1"></i> Hekim Paneli
+                                </a>
+                            </li>
                         }
                         @if (User.IsInRole("Admin"))
                         {

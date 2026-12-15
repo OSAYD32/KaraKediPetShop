@@ -1,0 +1,84 @@
+@model IEnumerable<KaraKediPetShop.Web.Models.Entities.Appointment>
+@using KaraKediPetShop.Web.Models.Entities
+@{ ViewData["Title"] = "Randevularım"; }
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-1"><i class="bi bi-calendar2-check-fill text-primary me-2"></i>Randevularım</h2>
+        <p class="text-muted mb-0">Aldığınız randevuların onay durumunu ve veteriner muayene notlarını takip edin.</p>
+    </div>
+    <a asp-action="Create" class="btn btn-teal shadow-sm">
+        <i class="bi bi-plus-lg me-1"></i> Yeni Randevu Al
+    </a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="card card-modern p-5 text-center">
+        <i class="bi bi-calendar-x display-4 text-muted mb-3"></i>
+        <h5>Henüz bir randevunuz bulunmuyor</h5>
+        <p class="text-muted">Minik dostunuz için uzman veteriner hekimlerimizden kolayca randevu oluşturabilirsiniz.</p>
+        <div><a asp-action="Create" class="btn btn-teal">Hemen Randevu Al</a></div>
+    </div>
+}
+else
+{
+    <div class="table-modern bg-white">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>Tarih & Saat</th>
+                    <th>Evcil Hayvan</th>
+                    <th>Hizmet & Ücret</th>
+                    <th>Veteriner Hekim</th>
+                    <th>Durum</th>
+                    <th>Muayene Notu</th>
+                    <th style="width:110px;">İşlem</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="fw-bold">
+                            <i class="bi bi-clock text-teal me-1"></i>@item.AppointmentDateTime.ToString("dd.MM.yyyy HH:mm")
+                            <div class="small text-muted fw-normal">@item.DurationMinutes dk</div>
+                        </td>
+                        <td><span class="fw-semibold">@item.Pet?.Name</span> <span class="text-muted small">(@item.Pet?.Species)</span></td>
+                        <td>
+                            <div>@item.Service?.Name</div>
+                            <span class="badge-soft-teal small">@item.Price.ToString("N2") ₺</span>
+                        </td>
+                        <td>@item.Veterinarian?.FullName</td>
+                        <td>
+                            @switch (item.Status)
+                            {
+                                case AppointmentStatus.Bekliyor:
+                                    <span class="badge-soft-amber"><i class="bi bi-hourglass-split me-1"></i>Bekliyor</span>
+                                    break;
+                                case AppointmentStatus.Onaylandi:
+                                    <span class="badge bg-success"><i class="bi bi-check-circle me-1"></i>Onaylandı</span>
+                                    break;
+                                case AppointmentStatus.Reddedildi:
+                                    <span class="badge bg-danger"><i class="bi bi-x-circle me-1"></i>Reddedildi</span>
+                                    break;
+                                case AppointmentStatus.Tamamlandi:
+                                    <span class="badge bg-primary"><i class="bi bi-patch-check me-1"></i>Tamamlandı</span>
+                                    break;
+                            }
+                        </td>
+                        <td class="small text-muted">@(string.IsNullOrEmpty(item.ExaminationNotes) ? "-" : item.ExaminationNotes)</td>
+                        <td>
+                            @if (item.Status == AppointmentStatus.Bekliyor)
+                            {
+                                <form asp-action="Cancel" asp-route-id="@item.Id" method="post" onsubmit="return confirm('Randevuyu iptal etmek istediğinize emin misiniz?');">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger rounded-3">İptal</button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

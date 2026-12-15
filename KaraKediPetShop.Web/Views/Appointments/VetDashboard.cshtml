@@ -1,0 +1,65 @@
+@model IEnumerable<KaraKediPetShop.Web.Models.Entities.Appointment>
+@using KaraKediPetShop.Web.Models.Entities
+@{ ViewData["Title"] = "Veteriner Hekim Paneli"; }
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-1"><i class="bi bi-stethoscope text-info me-2"></i>Veteriner Hekim Randevu & Muayene Paneli</h2>
+        <p class="text-muted mb-0">Size atanan randevuları onaylayın, reddedin veya muayene sonuç notlarını kaydedin.</p>
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="card card-modern p-5 text-center">
+        <i class="bi bi-clipboard-check display-4 text-muted mb-3"></i>
+        <h5>Size atanmış randevu bulunmuyor</h5>
+        <p class="text-muted">Hastalar randevu oluşturduğunda burada listelenecektir.</p>
+    </div>
+}
+else
+{
+    <div class="row g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-6">
+                <div class="card card-modern h-100 p-3">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <h5 class="fw-bold mb-0">@item.Pet?.Name <span class="text-muted small fw-normal">(@item.Pet?.Species - @item.Pet?.Breed)</span></h5>
+                                <div class="small text-muted">Sahibi: @item.Pet?.Owner?.FullName (@item.Pet?.Owner?.Email)</div>
+                            </div>
+                            <span class="badge-soft-teal">@item.AppointmentDateTime.ToString("dd.MM.yyyy HH:mm")</span>
+                        </div>
+
+                        <div class="bg-light rounded-3 p-2 mb-3 small">
+                            <div><strong>Hizmet:</strong> @item.Service?.Name (@item.DurationMinutes dk - @item.Price.ToString("N2") ₺)</div>
+                            <div><strong>Mevcut Durum:</strong> <span class="fw-bold">@item.Status</span></div>
+                        </div>
+
+                        <form asp-action="UpdateStatus" method="post">
+                            <input type="hidden" name="id" value="@item.Id" />
+                            <div class="mb-2">
+                                <label class="form-label small fw-semibold">Muayene Notu / Reçete Özeti</label>
+                                <textarea name="examinationNotes" class="form-control form-control-sm rounded-3" rows="2" placeholder="Muayene bulgularını yazınız...">@item.ExaminationNotes</textarea>
+                            </div>
+                            <div class="d-flex gap-2 align-items-center mt-3">
+                                <select name="status" class="form-select form-select-sm rounded-3" style="max-width: 170px;">
+                                    <option value="0" selected="@(item.Status == AppointmentStatus.Bekliyor)">Bekliyor</option>
+                                    <option value="1" selected="@(item.Status == AppointmentStatus.Onaylandi)">Onayla</option>
+                                    <option value="3" selected="@(item.Status == AppointmentStatus.Tamamlandi)">Tamamlandı</option>
+                                    <option value="2" selected="@(item.Status == AppointmentStatus.Reddedildi)">Reddet</option>
+                                </select>
+                                <button type="submit" class="btn btn-sm btn-teal px-3"><i class="bi bi-save me-1"></i>Kaydet</button>
+                                <a asp-controller="Pets" asp-action="Details" asp-route-id="@item.PetId" class="btn btn-sm btn-outline-secondary rounded-3 ms-auto">
+                                    <i class="bi bi-file-medical"></i> Sağlık Karnesi
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
