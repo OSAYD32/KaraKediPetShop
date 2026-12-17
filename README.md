@@ -1,11 +1,26 @@
-# KaraKedi PetShop - Veteriner Kliniği Randevu ve Hasta Takip Sistemi
+# KaraKedi Veteriner Kliniği — Randevu ve Hasta Takip Sistemi
 
-* **Öğrenci Adı Soyadı:** Osaid Haitham Mohammad
-* **Öğrenci Numarası:** B241200554
-* **Ders Grubu:** 1. Öğretim A
-* **GitHub Deposu:** https://github.com/OSAYD32/KaraKediPetShop
+Sakarya Üniversitesi **Web Programlama** dersi (2026–2027) kapsamında geliştirilen, **ASP.NET Core MVC (.NET 10 LTS)** tabanlı modern veteriner kliniği yönetim, randevu ve hasta takip sistemidir.
 
-## Proje Hakkında
-Bu proje, **2026-2027 Güz Dönemi Web Programlama** dersi kapsamında **ASP.NET Core MVC (.NET 10 LTS)** kullanılarak geliştirilen bir Veteriner Kliniği Randevu ve Hasta Takip Sistemidir.
+## Kullanılan Teknolojiler
+- **Backend:** ASP.NET Core MVC & Web API (.NET 10 LTS)
+- **Veritabanı & ORM:** SQLite, Entity Framework Core
+- **Kimlik Doğrulama:** ASP.NET Core Identity (Rol Bazlı Yetkilendirme: Admin, Veteriner, Üye)
+- **Frontend:** Bootstrap 5, Bootstrap Icons, Plus Jakarta Sans
+- **Entegrasyon:** Shared Service Layer (IClinicService), REST API, JSON-RPC 2.0 MCP Server
 
-Sistem; klinik hizmetlerini, veteriner hekimlerin uzmanlık ve müsaitlik durumlarını, evcil hayvanların muayene ve aşı geçmişlerini ve randevu süreçlerini yönetmeyi amaçlamaktadır. Ayrıca **MCP (Model Context Protocol)** entegrasyonu ile yapay zekâ asistanlarının sistem üzerinden veri sorgulamasına ve randevu oluşturmasına olanak tanıyacaktır.
+## Temel Özellikler
+- **Yönetim Paneli (Admin):** Klinik, hizmet ve veteriner hekim (uzmanlık, hizmet eşleştirme ve çalışma saatleri) yönetimi.
+- **Evcil Hayvan ve Aşı Takibi (Üye):** Sahiplik doğrulamalı (OwnerId / IDOR korumalı) dijital sağlık karnesi ve aşı geçmişi.
+- **Akıllı Randevu Sistemi:** Hekim çalışma saatlerine uygunluk kontrolü ve çakışma tespiti (Conflict Detection).
+- **Veteriner Hekim Paneli (Veteriner):** Randevuları onaylama/reddetme/tamamlama ve muayene notu ekleme.
+- **REST API (/api/clinic):** DTO ve LINQ sorgularıyla klinikler, hizmetler, hekimler, randevular ve uygun saatler.
+- **MCP Server (/api/mcp):** Yapay zeka ajanları için IClinicService katmanını paylaşan JSON-RPC 2.0 araçları.
+
+## Varsayılan Yönetici Hesabı
+- **E-posta:** b241200554@sakarya.edu.tr
+- **Şifre:** sau
+
+## Çalıştırma
+dotnet run --project KaraKediPetShop.Web
+Tarayıcıdan http://localhost:5175 adresine giderek uygulamayı kullanabilirsiniz.
