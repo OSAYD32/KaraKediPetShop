@@ -1,3 +1,4 @@
+using KaraKediPetShop.Web.Services;
 using KaraKediPetShop.Web.Data;
 using KaraKediPetShop.Web.Models.Entities;
 using Microsoft.AspNetCore.Identity;
@@ -26,6 +27,7 @@ builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
 .AddEntityFrameworkStores<ApplicationDbContext>();
 
 builder.Services.AddControllersWithViews();
+builder.Services.AddScoped<IClinicService, ClinicService>();
 
 var app = builder.Build();
 
